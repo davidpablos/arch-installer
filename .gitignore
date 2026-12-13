@@ -1,0 +1,9 @@
+# Entorno temporal generado por pre-root.sh durante la instalación
+.install-env
+
+# Ficheros temporales y backups de editores
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
