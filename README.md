@@ -47,7 +47,7 @@ INSTALL_APPS=true             # Apps habituales (Firefox, Kitty, Starship, Neovi
 ```bash
 git clone https://github.com/davidpablos/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-stow zsh starship kitty tmux btop cosmic nvim vscode
+stow zsh starship kitty tmux yazi btop cosmic nvim vscode
 ```
 
 ### 2. Paquetes AUR (opcional)
