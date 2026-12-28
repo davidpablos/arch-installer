@@ -172,12 +172,14 @@ if [[ "$INSTALL_APPS" == true ]]; then
     ripgrep
     fd
     bat
+    glow
     eza
     tree
     ncdu
     fastfetch
     uv
     bash-language-server
+    obsidian
     vlc
     papers
     loupe
