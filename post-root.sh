@@ -85,6 +85,8 @@ log "3/11 Instalando paquetes del sistema"
 PKGS=(
   # Red, mirrors, mantenimiento y utilidades base
   wpa_supplicant
+  bluez
+  bluez-utils
   reflector
   pacman-contrib
   snapper
@@ -97,7 +99,13 @@ PKGS=(
   man-pages
   7zip
   unzip
+  zip
+  unrar
+  wget
+  usbutils
+  lsof
   jq
+  stow
   bind
   whois
   sshfs
@@ -136,10 +144,12 @@ fi
 if [[ "$INSTALL_VIRTUALIZATION" == true ]]; then
   PKGS+=(
     docker
+    docker-buildx
     docker-compose
     libvirt
     qemu-desktop
     virt-manager
+    virtiofsd
     edk2-ovmf
     dnsmasq
   )
@@ -153,7 +163,22 @@ if [[ "$INSTALL_APPS" == true ]]; then
     btop
     tldr
     nano
+    yazi
+    zoxide
+    ttf-jetbrains-mono-nerd
+    ttf-nerd-fonts-symbols
+    fzf
+    ripgrep
+    fd
+    bat
+    eza
+    tree
+    ncdu
+    fastfetch
+    uv
+    bash-language-server
     vlc
+    papers
     loupe
     foliate
     qalculate-gtk
@@ -281,6 +306,7 @@ visudo -cf /etc/sudoers.d/10-wheel
 log "9/11 Habilitando servicios y timers de mantenimiento"
 SERVICES=(
   NetworkManager.service
+  bluetooth.service
   systemd-timesyncd.service
   systemd-boot-update.service
   systemd-oomd.service
@@ -331,9 +357,14 @@ cat <<'EOF'
    2. Desmonta todo:    umount -R /mnt
    3. Reinicia:         reboot
 
- Tras el primer arranque como usuario normal (opcional - AUR):
-   git clone https://aur.archlinux.org/paru.git /tmp/paru
-   cd /tmp/paru && makepkg -si
-   paru -S antigravity rmlint cupola-git untrunc-git
+ Tras el primer arranque como usuario normal:
+   1. Restaurar dotfiles con GNU Stow:
+        git clone https://github.com/davidpablos/dotfiles.git ~/dotfiles
+        cd ~/dotfiles && stow zsh starship kitty btop cosmic nvim vscode
+
+   2. (Opcional) Instalar paru y paquetes AUR:
+        git clone https://aur.archlinux.org/paru.git /tmp/paru
+        cd /tmp/paru && makepkg -si
+        paru -S antigravity rmlint cupola-git untrunc-git
 ==============================================================================
 EOF
