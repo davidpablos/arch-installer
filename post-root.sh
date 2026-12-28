@@ -159,6 +159,7 @@ if [[ "$INSTALL_APPS" == true ]]; then
   PKGS+=(
     firefox
     kitty
+    tmux
     starship
     btop
     tldr
@@ -360,7 +361,7 @@ cat <<'EOF'
  Tras el primer arranque como usuario normal:
    1. Restaurar dotfiles con GNU Stow:
         git clone https://github.com/davidpablos/dotfiles.git ~/dotfiles
-        cd ~/dotfiles && stow zsh starship kitty btop cosmic nvim vscode
+        cd ~/dotfiles && stow zsh starship kitty tmux btop cosmic nvim vscode
 
    2. (Opcional) Instalar paru y paquetes AUR:
         git clone https://aur.archlinux.org/paru.git /tmp/paru
