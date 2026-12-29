@@ -149,6 +149,7 @@ if [[ "$INSTALL_VIRTUALIZATION" == true ]]; then
     libvirt
     qemu-desktop
     virt-manager
+    virt-viewer
     virtiofsd
     edk2-ovmf
     dnsmasq
