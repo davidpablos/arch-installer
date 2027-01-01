@@ -272,10 +272,11 @@ fi
 snapper --no-dbus -c root set-config \
   ALLOW_GROUPS="wheel" \
   SYNC_ACL="yes" \
-  NUMBER_LIMIT="25" \
-  NUMBER_LIMIT_IMPORTANT="10" \
-  TIMELINE_LIMIT_HOURLY="5" \
-  TIMELINE_LIMIT_DAILY="7" \
+  NUMBER_LIMIT="12" \
+  NUMBER_LIMIT_IMPORTANT="6" \
+  TIMELINE_CREATE="no" \
+  TIMELINE_LIMIT_HOURLY="0" \
+  TIMELINE_LIMIT_DAILY="0" \
   TIMELINE_LIMIT_WEEKLY="0" \
   TIMELINE_LIMIT_MONTHLY="0" \
   TIMELINE_LIMIT_YEARLY="0"
@@ -319,7 +320,6 @@ SERVICES=(
   fstrim.timer
   btrfs-scrub@-.timer
   paccache.timer
-  snapper-timeline.timer
   snapper-cleanup.timer
 )
 
